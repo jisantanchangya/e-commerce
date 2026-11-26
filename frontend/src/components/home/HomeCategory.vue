@@ -1,14 +1,9 @@
 <script setup>
-import bestSellersImage from '@/assets/images/best_sellers.webp'
-import menImage from '@/assets/images/men.webp'
-import newArrivalImage from '@/assets/images/new_arrival.webp'
-import womenImage from '@/assets/images/women.webp'
-
 const categories = [
-  { name: 'NEW ARRIVALS', image: newArrivalImage },
-  { name: 'MEN', image: menImage },
-  { name: 'WOMEN', image: womenImage },
-  { name: 'BEST SELLERS', image: bestSellersImage },
+  { name: 'NEW ARRIVALS', image: '/new_arrival.webp' },
+  { name: 'MEN', image: '/men.webp' },
+  { name: 'WOMEN', image: '/women.webp' },
+  { name: 'BEST SELLERS', image: '/best_sellers.webp' },
 ]
 </script>
 

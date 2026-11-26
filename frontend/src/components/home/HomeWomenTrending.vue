@@ -1,14 +1,18 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
 
-const trendingImages = Object.entries(
-  import.meta.glob('../../assets/images/women_trending/*', {
-    eager: true,
-    import: 'default',
-  }),
-)
-  .sort(([first], [second]) => first.localeCompare(second))
-  .map(([, image]) => image)
+const trendingImages = [
+  '/women/women_trending/womentrend00.webp',
+  '/women/women_trending/womentrend01.webp',
+  '/women/women_trending/womentrend02.webp',
+  '/women/women_trending/womentrend03.webp',
+  '/women/women_trending/womentrend04.webp',
+  '/women/women_trending/womentrend05.webp',
+  '/women/women_trending/womentrend06.webp',
+  '/women/women_trending/womentrend07.webp',
+  '/women/women_trending/womentrend08.webp',
+  '/women/women_trending/womentrend09.webp',
+]
 
 const carousel = ref(null)
 let autoplay

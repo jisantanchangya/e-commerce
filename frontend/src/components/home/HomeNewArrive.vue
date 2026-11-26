@@ -1,14 +1,16 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
 
-const arrivalImages = Object.entries(
-  import.meta.glob('../../assets/images/new_arrive/*', {
-    eager: true,
-    import: 'default',
-  }),
-)
-  .sort(([first], [second]) => first.localeCompare(second))
-  .map(([, image]) => image)
+const arrivalImages = [
+  '/new_arrive/new01.webp',
+  '/new_arrive/new02.webp',
+  '/new_arrive/new03.webp',
+  '/new_arrive/new04.webp',
+  '/new_arrive/new06.webp',
+  '/new_arrive/new07.webp',
+  '/new_arrive/new08.webp',
+  '/new_arrive/new09.webp',
+]
 
 const carousel = ref(null)
 let autoplay

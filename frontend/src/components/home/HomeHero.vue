@@ -1,5 +1,5 @@
 <script setup>
-import heroImage from '@/assets/images/home_hero.webp'
+const heroImage = '/home_hero.webp'
 </script>
 
 <template>

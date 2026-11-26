@@ -1,6 +1,7 @@
 <script setup>
 import { Heart, MapPin, Search, ShoppingCart, User } from 'lucide-vue-next'
-import logo from '@/assets/images/logo/logo.png'
+
+const logo = '/logo/logo.png'
 </script>
 
 <template>
@@ -26,9 +27,9 @@ import logo from '@/assets/images/logo/logo.png'
 
       <nav class="main-navigation" aria-label="Main navigation">
         <router-link class="sale-link" to="/">HOLIDAY SALE</router-link>
-        <router-link to="/about">SHOP ALL</router-link>
-        <router-link to="/contact">MEN</router-link>
-        <router-link to="/login">WOMEN</router-link>
+        <router-link to="/shop-all">SHOP ALL</router-link>
+        <router-link to="/men">MEN</router-link>
+        <router-link to="/women">WOMEN</router-link>
       </nav>
 
       <div class="utility-navigation" aria-label="Shopping and account links">
@@ -88,7 +89,7 @@ import logo from '@/assets/images/logo/logo.png'
   display: block;
   width: 100px;
   height: 50px;
-  background: #fcf9f9;
+  background: #ffffff;
   object-fit: contain;
 }
 
