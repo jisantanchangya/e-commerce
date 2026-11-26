@@ -1,13 +1,10 @@
 <script setup>
-
-
-import HomeView from '@/views/HomeView.vue'
+import HomeNavbar from '@/components/home/HomeNavbar.vue'
 import Footer from '@/views/Footer.vue'
 </script>
 
 <template>
-  <HomeView />
+  <HomeNavbar />
+  <RouterView />
   <Footer />
 </template>
-
-<style scoped></style>

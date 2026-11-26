@@ -1,16 +1,8 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
+import { demoProducts } from '../../data/demoProducts.js'
 
-const arrivalImages = [
-  '/new_arrive/new01.webp',
-  '/new_arrive/new02.webp',
-  '/new_arrive/new03.webp',
-  '/new_arrive/new04.webp',
-  '/new_arrive/new06.webp',
-  '/new_arrive/new07.webp',
-  '/new_arrive/new08.webp',
-  '/new_arrive/new09.webp',
-]
+const arrivalProducts = demoProducts.filter((product) => product.collection === 'new-arrivals')
 
 const carousel = ref(null)
 let autoplay
@@ -78,9 +70,15 @@ onUnmounted(() => {
       role="group"
       aria-label="New arrival product images"
     >
-      <div v-for="(image, index) in arrivalImages" :key="image" class="arrival-item">
-        <img :src="image" :alt="`New arrival ${index + 1}`" />
-      </div>
+      <router-link
+        v-for="product in arrivalProducts"
+        :key="product.id"
+        :to="{ name: 'product-details', params: { id: product.id } }"
+        class="arrival-item"
+        :aria-label="`View ${product.name}`"
+      >
+        <img :src="product.image" :alt="product.name" />
+      </router-link>
     </div>
   </section>
 </template>
@@ -146,6 +144,8 @@ onUnmounted(() => {
   overflow: hidden;
   aspect-ratio: 3 / 4;
   background: #f5f5f5;
+  color: inherit;
+  text-decoration: none;
   scroll-snap-align: start;
 }
 

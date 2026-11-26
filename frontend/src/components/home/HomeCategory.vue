@@ -1,9 +1,9 @@
 <script setup>
 const categories = [
-  { name: 'NEW ARRIVALS', image: '/new_arrival.webp' },
-  { name: 'MEN', image: '/men.webp' },
-  { name: 'WOMEN', image: '/women.webp' },
-  { name: 'BEST SELLERS', image: '/best_sellers.webp' },
+  { name: 'NEW ARRIVALS', image: '/home_category/new_arrival.webp' },
+  { name: 'MEN', image: '/home_category/men.webp' },
+  { name: 'WOMEN', image: '/home_category/women.webp' },
+  { name: 'BEST SELLERS', image: '/home_category/best_sellers.webp' },
 ]
 </script>
 

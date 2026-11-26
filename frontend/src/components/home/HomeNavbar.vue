@@ -1,7 +1,9 @@
 <script setup>
 import { Heart, MapPin, Search, ShoppingCart, User } from 'lucide-vue-next'
+import { useShopStore } from '../../stores/shop.js'
 
 const logo = '/logo/logo.png'
+const shopStore = useShopStore()
 </script>
 
 <template>
@@ -37,13 +39,27 @@ const logo = '/logo/logo.png'
           <MapPin aria-hidden="true" />
           <span>Location</span>
         </router-link>
-        <router-link class="utility-link" to="/login">
+        <router-link
+          class="utility-link"
+          to="/login"
+          :aria-label="`Wish List, ${shopStore.wishlistCount} items`"
+        >
           <Heart aria-hidden="true" />
           <span>Wish List</span>
+          <span v-if="shopStore.wishlistCount" class="utility-count" aria-hidden="true">
+            {{ shopStore.wishlistCount }}
+          </span>
         </router-link>
-        <router-link class="utility-link" to="/login">
+        <router-link
+          class="utility-link"
+          to="/login"
+          :aria-label="`Cart, ${shopStore.cartCount} items`"
+        >
           <ShoppingCart class="cart-icon" aria-hidden="true" />
           <span>Cart</span>
+          <span v-if="shopStore.cartCount" class="utility-count" aria-hidden="true">
+            {{ shopStore.cartCount }}
+          </span>
         </router-link>
         <router-link class="utility-link" to="/login">
           <User aria-hidden="true" />
@@ -178,6 +194,7 @@ const logo = '/logo/logo.png'
 }
 
 .utility-link {
+  position: relative;
   display: inline-flex;
   flex-direction: column;
   align-items: center;
@@ -194,6 +211,22 @@ const logo = '/logo/logo.png'
 .utility-link :deep(.cart-icon) {
   width: 22px;
   height: 22px;
+}
+
+.utility-count {
+  position: absolute;
+  top: -0.4rem;
+  right: -0.55rem;
+  display: grid;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  place-items: center;
+  padding: 0 0.2rem;
+  border-radius: 50%;
+  background: #202020;
+  color: #fff;
+  font-size: 0.65rem;
+  line-height: 1;
 }
 
 @media (max-width: 960px) {

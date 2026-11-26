@@ -48,7 +48,13 @@ const currentYear = new Date().getFullYear()
 <style scoped>
 .site-footer {
   padding: 4rem max(2.25rem, calc((100% - 1350px) / 2)) 1.25rem;
-  background: #202020;
+  background-color: #202020;
+  background-image:
+    linear-gradient(rgb(32 32 32 / 82%), rgb(32 32 32 / 82%)),
+    url('/footer_img.webp');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
   color: #f7f5f2;
   font-family: inherit;
 }

@@ -1,18 +1,8 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
+import { demoProducts } from '../../data/demoProducts.js'
 
-const trendingImages = [
-  '/women/women_trending/womentrend00.webp',
-  '/women/women_trending/womentrend01.webp',
-  '/women/women_trending/womentrend02.webp',
-  '/women/women_trending/womentrend03.webp',
-  '/women/women_trending/womentrend04.webp',
-  '/women/women_trending/womentrend05.webp',
-  '/women/women_trending/womentrend06.webp',
-  '/women/women_trending/womentrend07.webp',
-  '/women/women_trending/womentrend08.webp',
-  '/women/women_trending/womentrend09.webp',
-]
+const trendingProducts = demoProducts.filter((product) => product.collection === 'women')
 
 const carousel = ref(null)
 let autoplay
@@ -80,9 +70,15 @@ onUnmounted(() => {
       role="group"
       aria-label="Women's trending product images"
     >
-      <div v-for="(image, index) in trendingImages" :key="image" class="trending-item">
-        <img :src="image" :alt="`Women's trending product ${index + 1}`" />
-      </div>
+      <router-link
+        v-for="product in trendingProducts"
+        :key="product.id"
+        :to="{ name: 'product-details', params: { id: product.id } }"
+        class="trending-item"
+        :aria-label="`View ${product.name}`"
+      >
+        <img :src="product.image" :alt="product.name" />
+      </router-link>
     </div>
   </section>
 </template>
@@ -148,6 +144,8 @@ onUnmounted(() => {
   overflow: hidden;
   aspect-ratio: 3 / 4;
   background: #f5f5f5;
+  color: inherit;
+  text-decoration: none;
   scroll-snap-align: start;
 }
 
