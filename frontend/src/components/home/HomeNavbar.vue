@@ -1,9 +1,22 @@
 <script setup>
+import { onMounted, ref } from 'vue'
 import { Heart, MapPin, Search, ShoppingCart, User } from 'lucide-vue-next'
 import { useShopStore } from '../../stores/shop.js'
+import { useAuthStore } from '../../stores/auth.js'
+import { getAuthErrorMessage } from '../../services/auth.js'
 
 const logo = '/logo/logo.png'
 const shopStore = useShopStore()
+const authStore = useAuthStore()
+const authLoadError = ref('')
+
+onMounted(async () => {
+  try {
+    await authStore.restoreSession()
+  } catch (error) {
+    authLoadError.value = getAuthErrorMessage(error)
+  }
+})
 </script>
 
 <template>
@@ -61,9 +74,17 @@ const shopStore = useShopStore()
             {{ shopStore.cartCount }}
           </span>
         </router-link>
-        <router-link class="utility-link" to="/login">
+        <router-link
+          class="utility-link"
+          :to="authStore.user ? '/profile' : '/login'"
+          :aria-label="authLoadError ? 'Account status unavailable' : authStore.user ? 'Profile' : 'Login'"
+          :title="authLoadError || undefined"
+        >
           <User aria-hidden="true" />
-          <span>Login</span>
+          <span v-if="authLoadError">Account unavailable</span>
+          <span v-else-if="!authStore.initialized">Account</span>
+          <span v-else-if="authStore.user">Profile</span>
+          <span v-else>Login</span>
         </router-link>
       </div>
     </div>
